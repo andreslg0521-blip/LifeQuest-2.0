@@ -1328,3 +1328,572 @@ body {
         border-radius: 0;
     }
 }
+
+/* BOTÓN NUEVA MISIÓN*/
+.btn-new-mission {
+    background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+    font-size: 14px;
+}
+
+.btn-new-mission:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+/*  TARJETAS DE MISIÓN */
+.mission-card {
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.mission-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mission-card.selected {
+    border-color: var(--secondary-blue);
+    background: #eff6ff;
+}
+
+.mission-card.completed {
+    opacity: 0.6;
+    background: #f3f4f6;
+}
+
+.mission-card.completed .mission-name {
+    text-decoration: line-through;
+}
+
+.mission-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.mission-icon.estudio {
+    background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+}
+
+.mission-icon.ejercicio {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.mission-icon.sueno {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.mission-icon.otro {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.mission-details {
+    flex: 1;
+}
+
+.mission-name {
+    font-weight: 600;
+    color: var(--primary-blue);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.mission-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: var(--gray-text);
+    align-items: center;
+}
+
+.mission-xp {
+    background: var(--gold);
+    color: var(--dark-blue);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* MODAL DE MISIÓN */
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-content .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-content label {
+    font-weight: 600;
+    color: var(--primary-blue);
+    font-size: 14px;
+}
+
+.modal-content input,
+.modal-content select {
+    padding: 12px;
+    border: 2px solid var(--gray-border);
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+    border-color: var(--secondary-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.btn-cancel {
+    background: var(--gray-light);
+    color: var(--gray-text);
+}
+
+.btn-cancel:hover {
+    background: #e5e7eb;
+}
+
+.btn-submit {
+    background: var(--green-btn);
+    color: white;
+}
+
+.btn-submit:hover {
+    background: #388E3C;
+}
+
+/* ==========================================
+   ZONA GAMER (GAMING BALANCE)
+   ========================================== */
+.gaming-zone-card {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    /* Fondo oscuro gamer */
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+    color: white;
+    box-shadow: 0 10px 25px rgba(49, 46, 129, 0.4);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gaming-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.gaming-header i {
+    font-size: 24px;
+    color: #a78bfa;
+}
+
+.gaming-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.gaming-subtitle {
+    font-size: 13px;
+    color: #c7d2fe;
+    margin-bottom: 15px;
+}
+
+.timer-display {
+    font-size: 48px;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+    color: #fbbf24;
+    /* Color dorado/amarillo para el tiempo */
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+    margin-bottom: 20px;
+}
+
+.gaming-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-gaming-start,
+.btn-gaming-stop {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-gaming-start {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+}
+
+.btn-gaming-stop {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+}
+
+.btn-gaming-start:hover,
+.btn-gaming-stop:hover {
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   VITRINA DE LOGROS (SOCIAL / GAMIFICACIÓN)
+   ========================================== */
+.achievements-section {
+    margin-bottom: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-header h3 {
+    color: var(--primary-blue);
+    margin: 0;
+    font-size: 18px;
+}
+
+.achievement-count {
+    font-size: 14px;
+    color: var(--gray-text);
+    font-weight: bold;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 logros por fila */
+    gap: 12px;
+}
+
+.achievement-card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Estado Desbloqueado */
+.achievement-card.unlocked {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #ffffff, #fffbeb);
+}
+
+.achievement-card.unlocked .ach-icon {
+    color: var(--gold);
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+}
+
+/* Estado Bloqueado */
+.achievement-card.locked {
+    opacity: 0.6;
+    background: var(--gray-light);
+    filter: grayscale(100%);
+}
+
+.achievement-card.locked .ach-icon {
+    color: var(--gray-border);
+}
+
+.ach-icon {
+    font-size: 28px;
+    margin-bottom: 5px;
+    transition: transform 0.3s;
+}
+
+.achievement-card.unlocked:hover .ach-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.ach-name {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--primary-blue);
+    line-height: 1.2;
+}
+
+.ach-desc {
+    font-size: 9px;
+    color: var(--gray-text);
+}
+
+/* ==========================================
+   EDITAR PERFIL
+   ========================================== */
+.edit-profile-section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.edit-profile-section h3 {
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.edit-profile-section .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.edit-profile-section label {
+    font-weight: 600;
+    color: var(--primary-blue);
+    font-size: 14px;
+}
+
+.edit-profile-section input {
+    padding: 12px;
+    border: 2px solid var(--gray-border);
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.edit-profile-section input:focus {
+    border-color: var(--secondary-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.btn-save-profile {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-save-profile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+}
+
+.profile-xp-text {
+    font-size: 11px;
+    color: var(--gray-text);
+    margin-top: 5px;
+    display: block;
+}
+
+/* ==========================================
+      RANKING / LEADERBOARD
+      ========================================== */
+.ranking-subtitle {
+    font-size: 14px;
+    color: var(--gray-text);
+    margin-top: 5px;
+}
+
+.podium-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 0 10px;
+}
+
+.podium-item {
+    background: white;
+    border-radius: 15px;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.3s;
+}
+
+.podium-item:hover {
+    transform: translateY(-5px);
+}
+
+.podium-item.first {
+    height: 130px;
+    border: 2px solid var(--gold);
+    background: linear-gradient(135deg, #fffbeb, #ffffff);
+    transform: scale(1.1);
+    z-index: 2;
+}
+
+.podium-item.second {
+    height: 100px;
+    border: 2px solid #9ca3af;
+}
+
+.podium-item.third {
+    height: 90px;
+    border: 2px solid #d97706;
+}
+
+.podium-avatar {
+    font-size: 32px;
+}
+
+.podium-name {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--primary-blue);
+    max-width: 70px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.podium-xp {
+    font-size: 11px;
+    color: var(--gray-text);
+    font-weight: 600;
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ranking-item {
+    background: white;
+    padding: 12px 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+}
+
+.ranking-item.current-user {
+    border: 2px solid var(--secondary-blue);
+    background: #eff6ff;
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+}
+
+.rank-number {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--gray-text);
+    width: 25px;
+    text-align: center;
+}
+
+.rank-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--gray-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.rank-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.rank-name {
+    font-weight: 600;
+    color: var(--primary-blue);
+    font-size: 14px;
+}
+
+.rank-level {
+    font-size: 11px;
+    color: var(--gray-text);
+}
+
+.rank-xp {
+    font-weight: bold;
+    color: var(--gold);
+    font-size: 14px;
+}

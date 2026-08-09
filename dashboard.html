@@ -116,6 +116,9 @@
         <section class="content-section" id="section-misiones">
           <div class="section-title">
             <h2>Mis Misiones</h2>
+            <button class="btn-new-mission" onclick="openMissionModal()">
+              <i class="fas fa-plus"></i> Nueva Misión
+            </button>
           </div>
 
           <div class="tabs">
@@ -135,47 +138,75 @@
             class="btn-complete-mission"
             onclick="completeSelectedMission()"
           >
-            <i class="fas fa-check"></i> Completar misión
+            <i class="fas fa-check"></i> Completar misión seleccionada
           </button>
           <button class="btn-evidence" onclick="openEvidenceModal()">
             <i class="fas fa-camera"></i> Subir evidencia
           </button>
         </section>
 
-        <!-- SECCIÓN: STATS -->
-        <section class="content-section" id="section-stats">
+        <!-- SECCIÓN: RANKING -->
+        <section class="content-section" id="section-ranking">
           <div class="section-title">
-            <h2>Estadísticas</h2>
+            <h2>🏆 Tabla de Líderes</h2>
+            <p class="ranking-subtitle">Compite con otros LifeQuesters</p>
           </div>
 
-          <div class="stats-grid">
-            <div class="stats-card">
-              <i class="fas fa-check-circle"></i>
-              <span class="stats-label">Hábitos</span>
-              <span class="stats-value" id="stat-habits">0</span>
+          <!-- Podio Top 3 -->
+          <div class="podium-container">
+            <div class="podium-item second">
+              <div class="podium-avatar">🥈</div>
+              <div class="podium-name" id="podium-2-name">-</div>
+              <div class="podium-xp" id="podium-2-xp">0 XP</div>
             </div>
-            <div class="stats-card">
-              <i class="fas fa-calendar-alt"></i>
-              <span class="stats-label">Días Totales</span>
-              <span class="stats-value" id="stat-days">0</span>
+            <div class="podium-item first">
+              <div class="podium-avatar"></div>
+              <div class="podium-name" id="podium-1-name">-</div>
+              <div class="podium-xp" id="podium-1-xp">0 XP</div>
             </div>
-            <div class="stats-card">
-              <i class="fas fa-bullseye"></i>
-              <span class="stats-label">Totales</span>
-              <span class="stats-value" id="stat-total">0</span>
-            </div>
-            <div class="stats-card">
-              <i class="fas fa-trophy"></i>
-              <span class="stats-label">Logros</span>
-              <span class="stats-value" id="stat-achievements">0</span>
+            <div class="podium-item third">
+              <div class="podium-avatar">🥉</div>
+              <div class="podium-name" id="podium-3-name">-</div>
+              <div class="podium-xp" id="podium-3-xp">0 XP</div>
             </div>
           </div>
 
-          <div class="chart-placeholder">
-            <i class="fas fa-chart-line"></i>
-            <p>Gráfica de progreso semanal</p>
+          <!-- Lista del resto del ranking -->
+          <div class="ranking-list" id="ranking-list">
+            <!-- Se llena con JS -->
           </div>
         </section>
+
+        <!-- ZONA GAMER (GAMING BALANCE) -->
+        <div class="gaming-zone-card">
+          <div class="gaming-header">
+            <i class="fas fa-gamepad"></i>
+            <h3>Zona Gamer</h3>
+          </div>
+          <p class="gaming-subtitle" id="gaming-status">
+            ¿Listo para jugar? Inicia tu sesión.
+          </p>
+
+          <div class="timer-display" id="gaming-timer">00:00</div>
+
+          <div class="gaming-actions">
+            <button
+              class="btn-gaming-start"
+              id="btn-start-gaming"
+              onclick="startGamingSession()"
+            >
+              <i class="fas fa-play"></i> Iniciar Sesión
+            </button>
+            <button
+              class="btn-gaming-stop"
+              id="btn-stop-gaming"
+              onclick="stopGamingSession()"
+              style="display: none"
+            >
+              <i class="fas fa-stop"></i> Terminar
+            </button>
+          </div>
+        </div>
 
         <!-- SECCIÓN: TIENDA (LIFESTORE) -->
         <section class="content-section" id="section-tienda">
@@ -220,20 +251,44 @@
           </div>
 
           <div class="profile-header-card">
-            <div class="profile-avatar">
+            <div class="profile-avatar" id="profile-avatar-display">
               <i class="fas fa-user-astronaut"></i>
             </div>
             <div class="profile-info">
               <h3 id="profile-name">Cargando...</h3>
               <p class="profile-level-text">
-                Nivel <span id="profile-level">1</span>
+                Nivel <span id="profile-level">1</span> -
+                <span id="profile-mascot-name">Sin mascota</span>
               </p>
               <div class="profile-xp-bar">
-                <div class="profile-xp-fill" style="width: 0%"></div>
-                <span class="profile-xp-text">0/1000</span>
+                <div
+                  class="profile-xp-fill"
+                  id="profile-xp-fill"
+                  style="width: 0%"
+                ></div>
               </div>
-              <span class="profile-xp-gain">+50 XP</span>
+              <span class="profile-xp-text"
+                ><span id="profile-current-xp">0</span> /
+                <span id="profile-max-xp">1000</span> XP</span
+              >
             </div>
+          </div>
+
+          <!-- Formulario para editar perfil -->
+          <div class="edit-profile-section">
+            <h3>sobre mi</h3>
+            <div class="input-group">
+              <label for="edit-bio">Biografía (máx. 50 caracteres)</label>
+              <input
+                type="text"
+                id="edit-bio"
+                placeholder="Ej: Estudiante apasionado por los hábitos saludables"
+                maxlength="50"
+              />
+            </div>
+            <button class="btn-save-profile" onclick="saveProfileChanges()">
+              <i class="fas fa-save"></i> Guardar Cambios
+            </button>
           </div>
 
           <div class="stats-section">
@@ -261,16 +316,19 @@
               </div>
             </div>
           </div>
-
           <div class="achievements-section">
-            <h3>Logros</h3>
-            <div class="achievements-grid">
-              <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
-              <div class="achievement-icon"><i class="fas fa-star"></i></div>
-              <div class="achievement-icon"><i class="fas fa-medal"></i></div>
-              <div class="achievement-icon"><i class="fas fa-fire"></i></div>
+            <div class="section-header">
+              <h3>🏆 Mis Logros</h3>
+              <span class="achievement-count"
+                ><span id="unlocked-count">0</span> /
+                <span id="total-count">0</span></span
+              >
             </div>
-            <a href="#" class="view-all-achievements">Ver Todos ></a>
+
+            <!-- Aquí se inyectarán los logros dinámicamente con JS -->
+            <div class="achievements-grid" id="achievements-grid">
+              <!-- Los logros se generarán aquí -->
+            </div>
           </div>
 
           <button class="btn-lifeplus">
@@ -298,9 +356,9 @@
           <i class="fas fa-bullseye"></i>
           <span>Misiones</span>
         </button>
-        <button class="nav-btn" onclick="switchTab('stats')">
-          <i class="fas fa-chart-bar"></i>
-          <span>Stats</span>
+        <button class="nav-btn" onclick="switchTab('ranking')">
+          <i class="fas fa-trophy"></i>
+          <span>Ranking</span>
         </button>
         <button class="nav-btn" onclick="switchTab('tienda')">
           <i class="fas fa-store"></i>
@@ -311,6 +369,54 @@
           <span>Perfil</span>
         </button>
       </nav>
+    </div>
+
+    <!-- MODAL PARA CREAR NUEVA MISIÓN -->
+    <div class="modal" id="mission-modal">
+      <div class="modal-content">
+        <h3>Crear Nueva Misión</h3>
+        <form id="mission-form">
+          <div class="input-group">
+            <label for="mission-name">Nombre de la misión</label>
+            <input
+              type="text"
+              id="mission-name"
+              placeholder="Ej: Estudiar 30 minutos"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="mission-type">Tipo de misión</label>
+            <select id="mission-type" required>
+              <option value="estudio">📚 Estudio</option>
+              <option value="ejercicio">💪 Ejercicio</option>
+              <option value="sueno">😴 Dormir mejor</option>
+              <option value="otro">🎯 Otro</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="mission-difficulty">Dificultad</label>
+            <select id="mission-difficulty" required>
+              <option value="bajo">Bajo (+20 XP)</option>
+              <option value="medio">Medio (+50 XP)</option>
+              <option value="alto">Alto (+100 XP)</option>
+            </select>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeMissionModal()"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn-submit">Crear Misión</button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <!-- MODAL DE EVIDENCIA -->
